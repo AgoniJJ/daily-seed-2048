@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Seed 2048</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 12px;
+        font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+        background: #faf8ef; color: #776e65;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        user-select: none; -webkit-user-select: none;
+      }
+      header { display: flex; gap: 10px; align-items: center; width: 100%; max-width: 420px; justify-content: space-between; }
+      h1 { font-size: 22px; margin: 0; color: #776e65; }
+      .sub { font-size: 12px; color: #8f8a7c; }
+      .box { background: #bbada0; color: #fff; border-radius: 6px; padding: 6px 14px; text-align: center; min-width: 70px; }
+      .box .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+      .box .val { font-size: 20px; font-weight: bold; }
+      #grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        background: #bbada0; border-radius: 8px; padding: 8px;
+        width: 100%; max-width: 420px; aspect-ratio: 1;
+      }
+      .tile {
+        background: rgba(238, 228, 218, 0.35); border-radius: 6px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 28px; font-weight: bold;
+      }
+      button {
+        background: #8f7a66; color: #fff; border: none; border-radius: 6px;
+        padding: 8px 16px; font-size: 14px; cursor: pointer;
+      }
+      #status { min-height: 18px; font-size: 14px; text-align: center; }
+      .side { width: 100%; max-width: 420px; }
+      .side h2 { font-size: 14px; margin: 8px 0 4px; }
+      #leaderboard { margin: 0; padding-left: 18px; font-size: 13px; }
+      #leaderboard .me { font-weight: bold; color: #7c5e3c; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Daily Seed 2048</h1>
+        <div class="sub" id="day"></div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <div class="box"><div class="label">Score</div><div class="val" id="score">0</div></div>
+        <div class="box"><div class="label">Best</div><div class="val" id="best">0</div></div>
+      </div>
+    </header>
+    <div id="grid"></div>
+    <button id="new-game">New Game (same daily seed)</button>
+    <div id="status">Swipe or use arrow keys / WASD.</div>
+    <div class="side">
+      <h2>Today's leaderboard</h2>
+      <ol id="leaderboard"><li>Loading…</li></ol>
+    </div>
+    <script src="./main.js"></script>
+  </body>
+</html>
